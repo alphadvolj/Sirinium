@@ -37,9 +37,11 @@ import androidx.compose.material.icons.rounded.LocationOn
 import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.School
 import androidx.compose.material.icons.rounded.Today
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExtendedFloatingActionButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -89,6 +91,7 @@ private const val TOTAL_PAGES = 10000
 fun ScheduleScreen(
     state: ScheduleUiState,
     onIntent: (ScheduleUiIntent) -> Unit,
+    bottomDatePicker: Boolean = false,
     modifier: Modifier = Modifier
 ) {
     val snackbarHostState = remember { SnackbarHostState() }
@@ -151,7 +154,7 @@ fun ScheduleScreen(
             SnackbarHost(
                 hostState = snackbarHostState,
                 modifier = Modifier
-                    .padding(bottom = 68.dp)
+                    .padding(bottom = if (bottomDatePicker) 160.dp else 68.dp)
                     .padding(horizontal = 16.dp)
             ) { data ->
                 Snackbar(
@@ -218,11 +221,13 @@ fun ScheduleScreen(
         ) {
 
             // 1. M3 Expressive Date Selector Strip (with static calendar button)
-            DateSelectorRow(
-                selectedDateStr = state.filter.selectedDate,
-                onDateSelected = { onIntent(ScheduleUiIntent.ChangeDate(it)) },
-                modifier = Modifier.tutorialTarget(TutorialTargetKey.SCHEDULE_DATE_ROW)
-            )
+            if (!bottomDatePicker) {
+                DateSelectorRow(
+                    selectedDateStr = state.filter.selectedDate,
+                    onDateSelected = { onIntent(ScheduleUiIntent.ChangeDate(it)) },
+                    modifier = Modifier.tutorialTarget(TutorialTargetKey.SCHEDULE_DATE_ROW)
+                )
+            }
 
             val pullRefreshState = rememberPullToRefreshState()
             val density = LocalDensity.current
@@ -328,7 +333,10 @@ fun ScheduleScreen(
                     } else {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
-                            contentPadding = PaddingValues(top = 8.dp, bottom = 100.dp),
+                            contentPadding = PaddingValues(
+                                top = 8.dp,
+                                bottom = if (bottomDatePicker) 16.dp else 100.dp
+                            ),
                             verticalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             // Hero Card (if ongoing or upcoming lesson present on this day)
@@ -383,6 +391,25 @@ fun ScheduleScreen(
                             }
                         }
                     }
+                }
+            }
+
+            // 3. M3 Expressive Date Selector Strip (with static calendar button) at bottom
+            if (bottomDatePicker) {
+                Column(
+                    modifier = Modifier
+                        .navigationBarsPadding()
+                        .padding(bottom = 72.dp)
+                ) {
+                    HorizontalDivider(
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.25f),
+                        thickness = 1.dp
+                    )
+                    DateSelectorRow(
+                        selectedDateStr = state.filter.selectedDate,
+                        onDateSelected = { onIntent(ScheduleUiIntent.ChangeDate(it)) },
+                        modifier = Modifier.tutorialTarget(TutorialTargetKey.SCHEDULE_DATE_ROW)
+                    )
                 }
             }
         }

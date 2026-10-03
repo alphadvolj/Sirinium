@@ -97,6 +97,7 @@ fun MainScreen(
     }
 
     val scheduleState by scheduleViewModel.uiState.collectAsState()
+    val settingsState by settingsViewModel.uiState.collectAsState()
     val updateState by (resolvedAppUpdateViewModel?.uiState ?: remember { kotlinx.coroutines.flow.MutableStateFlow(com.dlab.sirinium.ui.update.AppUpdateUiState()) }).collectAsState()
     val platformActions = LocalPlatformActions.current
 
@@ -126,7 +127,8 @@ fun MainScreen(
                     NavigationTab.SCHEDULE -> {
                         ScheduleScreen(
                             state = scheduleState,
-                            onIntent = scheduleViewModel::onIntent
+                            onIntent = scheduleViewModel::onIntent,
+                            bottomDatePicker = settingsState.bottomDatePicker
                         )
                     }
                     NavigationTab.COMPARE -> {

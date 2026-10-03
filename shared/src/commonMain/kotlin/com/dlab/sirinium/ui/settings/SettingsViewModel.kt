@@ -23,6 +23,7 @@ import kotlinx.coroutines.launch
 data class SettingsUiState(
     val themeMode: String = "system", // "system", "light", "dark"
     val dynamicColor: Boolean = true,
+    val bottomDatePicker: Boolean = false,
     val notifyLessonsEnabled: Boolean = true,
     val defaultAlarmMinutes: Int = 15,
     val autoSyncEnabled: Boolean = true,
@@ -51,6 +52,7 @@ class SettingsViewModel(
         SettingsUiState(
             themeMode = settings.getString("theme_mode", "system").ifBlank { "system" },
             dynamicColor = settings.getBoolean("dynamic_color", true),
+            bottomDatePicker = settings.getBoolean("bottom_date_picker", false),
             notifyLessonsEnabled = settings.getBoolean("notify_lessons_enabled", true),
             defaultAlarmMinutes = settings.getInt("default_alarm_mins", 15),
             autoSyncEnabled = settings.getBoolean("auto_sync_enabled", true),
@@ -88,6 +90,7 @@ class SettingsViewModel(
             it.copy(
                 themeMode = settings.getString("theme_mode", "system").ifBlank { "system" },
                 dynamicColor = settings.getBoolean("dynamic_color", true),
+                bottomDatePicker = settings.getBoolean("bottom_date_picker", false),
                 notifyLessonsEnabled = settings.getBoolean("notify_lessons_enabled", true),
                 defaultAlarmMinutes = settings.getInt("default_alarm_mins", 15),
                 autoSyncEnabled = settings.getBoolean("auto_sync_enabled", true),
@@ -95,6 +98,11 @@ class SettingsViewModel(
                 shakeToReportEnabled = settings.getBoolean("shake_to_report_enabled", true)
             )
         }
+    }
+
+    fun setBottomDatePicker(enabled: Boolean) {
+        settings.putBoolean("bottom_date_picker", enabled)
+        _uiState.update { it.copy(bottomDatePicker = enabled) }
     }
 
     fun setNotifyLessonsEnabled(enabled: Boolean) {

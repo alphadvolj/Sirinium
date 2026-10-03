@@ -590,6 +590,37 @@ fun SettingsScreen(
                             }
                         }
 
+                        // Bottom Date Picker Switch
+                        Spacer(modifier = Modifier.height(14.dp))
+                        HorizontalDivider(
+                            color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f),
+                            modifier = Modifier.padding(vertical = 2.dp)
+                        )
+                        Spacer(modifier = Modifier.height(10.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Выбор даты внизу экрана",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.SemiBold
+                                )
+                                Text(
+                                    text = "Переместить пикер дат и календарь вниз",
+                                    fontSize = 12.sp,
+                                    color = MaterialTheme.colorScheme.outline
+                                )
+                            }
+                            Switch(
+                                checked = state.bottomDatePicker,
+                                onCheckedChange = { viewModel.setBottomDatePicker(it) }
+                            )
+                        }
+
                         // Easter egg custom icon switch (visible ONLY on Android when unlocked)
                         if (!isIos && state.isEasterEggUnlocked) {
                             Spacer(modifier = Modifier.height(14.dp))

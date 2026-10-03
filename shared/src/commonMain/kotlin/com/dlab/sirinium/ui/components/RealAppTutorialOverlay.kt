@@ -301,7 +301,8 @@ fun RealAppTutorialOverlay(
                 // Step 1: Expanded window including date strip AND main schedule area so user can swipe schedule
                 TutorialTargetArea.TOP_DATES -> {
                     val dateBounds = tutorialBoundsMap[TutorialTargetKey.SCHEDULE_DATE_ROW]
-                    val top = if (dateBounds != null && dateBounds.top > 0f) {
+                    val isDateAtBottom = dateBounds != null && dateBounds.top > with(density) { screenHeight.toPx() / 2 }
+                    val top = if (dateBounds != null && dateBounds.top > 0f && !isDateAtBottom) {
                         dateBounds.top - with(density) { 3.dp.toPx() }
                     } else {
                         with(density) { (statusBarTop + 54.dp).toPx() }
